@@ -7,6 +7,55 @@ Die eingegebenen Zahlen sollten nur zwischen 1 und 6 liegen. Stellen Sie sicher,
 Teste Dein Programm gründlich.
 
 using System;
+using System.Runtime.CompilerServices;
+
+namespace MeinProjekt
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string input = "0";                                                                                      // String mit input direkt mit 0 initialisiert
+            int count = 0;                                                                                           // Zähler für Anzahl der Einträge
+            int total = 0;                                                                                           // Gesamtmenge der Noten miteinander addiert
+            int currentNumber = 0;                                                                                   // aktuelle eingegebene Zahl als Integer
+
+            while (input != "-1")                                                                                    // Abbruchbedingung bei -1
+            {
+                Console.WriteLine($"Letzte Zahl war {currentNumber}");
+                Console.WriteLine("Bitte trage die nächste Note ein!");
+                Console.WriteLine($"Anzahl der bisherigen Einträge {count}");
+                Console.WriteLine("Bitte gibt -1 ein sobald du den Durschnitt ermitteln lassen möchtest.");
+           
+                input = Console.ReadLine();
+                if (input.Equals("-1"))                                                                              // Abbrucheingabeingabe
+                {
+                    Console.WriteLine(new string('-',40));                                                           // Trenner
+                    double average = (double)total / (double)count;                                                  // berechnung des Durschnchnitts (beide Werte Integer relativ ungenau, darum als double casten)
+                    Console.WriteLine($"Der Durschnitt deiner Schüler ist {average}.");
+                }
+                if(int.TryParse(input, out currentNumber) && currentNumber > 0 && currentNumber < 7)                 // Stringeingabe versuchen in int umzuwandeln und in currentNumber speichern, nur gültige Eingabe 1-6
+                {
+                    total += currentNumber;                                                                          // Summe aller Noten
+                }
+                else                                                                                                 // wenn nicht umgewandelt werden konnte
+                {
+                    if (!(input.Equals("-1")))                                                                       // wenn -1 Inhalte anzeigen, wenn nicht dann Anzeige
+                    {
+                        Console.WriteLine("Bitte trage einen Wert zwischen 1 und 6 ein");
+                    }
+                    continue;                                                                                        // fortfahren
+                }
+            count++;                                                                                                 // brauchen Anzahl der Einträge für Durschnittsberechnung
+            } 
+            Console.ReadKey();
+        }  
+    }
+}
+        
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+using System;
 
 class Program
 {
