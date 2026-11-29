@@ -1,0 +1,48 @@
+Objekte aus bestimmtne Klassen können beliebig manipuliert werden.
+Instanziierte Objekte (aus eienr Klasse erstellt) können trotz selben Bauplan einzigartig sein, die Klasse selbst wird nicht angefasst.
+
+using System;
+
+namespace MeinProjekt
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // Erstellen eines Bbjektes der Human-Klasse
+            Human denis = new Human();                                                  // Namen der Klasse gefolgt vom Namen des Objekts = neuer Mensch
+            denis.firstname = "Denis";                                                  // Objekt nun mit Membervariable einen Namen vergeben
+            denis.IntroduceMyself();                                                    // für das Objekt kann ebenfalls die Membermethode genutzt werden
+            
+            Human michael = new Human();                                                // aus der Klasse können nun beliebig viele weitere Objekte erstellt werden
+            michael.firstname = "Michael";
+            michael.IntroduceMyself();
+
+            Human kurt = new Human();                                                   // mit zwei Membervariablen
+            kurt.firstname = "Kurt";
+            kurt.lastname = "Cobain";
+            kurt.IntroduceMyself();
+
+            Human zach = new Human();
+            zach.firstname = "Zach";
+            zach.lastname = "Brian";
+            zach.IntroduceMyself();
+
+            Console.ReadKey();
+        }  
+    }
+
+    // Blaupause für einen Datentyp, daraus können Objekte erstellt werden, jedes Objekt ist einzigartig
+    class Human                                                                       // Klasse Mensch, kann auch über Compiler in seperater Datei erstellt werden
+    {
+        // Membervariable Vorname (Mitgliedsvariable)
+        public string firstname;                                                      // muss public sein damit in der main-Methode von außen genutzt werden kann
+        public string lastname; 
+
+        // memeber methode
+        public void IntroduceMyself()                                                 // öffentlich ohne Rückgabewert
+        {
+            Console.WriteLine($"Hi, ich bin {firstname} {lastname}.");
+        }
+    }
+}    
