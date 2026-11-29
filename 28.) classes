@@ -1,0 +1,21 @@
+[Klassen]
+
+Dind Blaupausen/Baupläne für Objekte, als Beispiel eine Stringvariable ist ein Objekt vom Typ (der Klasse String).
+
+1.) Aktionen/Fähigkeiten:
+- eine Klasse enthält diese, werden auch Memberfunktionen bzw. Methoden genannt
+- Aktionen für die Klasse Mensch können essen, schlafen, etc. sein
+
+2.) Eigenschaften:
+- nennt man Member-Variablen
+- Bsp.: ein Objekt vom Typen Mensch basiert auf der Klasse die eine Eigenschaft Name oder Alter hat
+
+Vererbung zwischen Eltern- und Kindklassen sind möglich.
+Zusätzlich können Klasse wie ein Datentyp verwendet werden.
+
+----------------------------------------------------------------------------------------------------------------
+
+[Objekte]
+
+Ein Objekt hat Eigenschaften wie z.B. Anzahl der Räder und Türen und die Fähigkeiten fahren und bremsen, alle basieren auf der Klasse Auto.
+Vererbugn bedeutet ind em Fall das ein Audi aus der Klasse Auto erbt und ein A5 wiederrum aus der Klasse Audi.
