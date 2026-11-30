@@ -1,0 +1,58 @@
+Konstruktoren sind klassenspezifische Methoden die aufgerufen wernden wenn aus der klasse ein neues Objekt erstellt wird.
+Der Standart-/default-Konstruktor funktioniert ohne übergebene Parameter und Methodenrumpf. Dieser erstellt Standartwerte des entsprechenden Datentyps für das neue Objekt.
+
+using System;
+
+namespace MeinProjekt
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Human kurt = new Human("Kurt", "Cobain", "grün", 28);                                     // nun müssen Argumente gemäß dem Konstruktor angegeben werden
+            // wird nun nicht mehr benötigt
+            // denis.firstname = "Kurt";
+            // denis.lastname = "Cobain";
+            Human max = new Human("Max", "Mustermann", "blau", 25);
+            Human tim = new Human("Tim", "Werner", "braun", 1);
+
+            kurt.IntroduceMyself();
+            max.IntroduceMyself();
+            tim.IntroduceMyself();
+
+            Console.ReadKey();
+        } 
+    } 
+
+    class Human 
+    {
+        public string firstname;                                                                       // Membervariablen / Eigenschaften
+        public string lastname; 
+        public string eyeColor;
+        public int age;
+
+        // Konstruktor
+        public Human(string firstname, string myLastname, string eyeColor, int age)                    // Zugriffsmodifikator + Name der Klasse + Parameter
+        {
+            // Variablen setzen; wenn ein Objekt von Human angelegt wird mit 2 Argumenten das soll dann diesen Code ausführen (Vorname & Nachname  etc. setzen)
+            this.firstname = firstname;                                                               // wenn Membervariable den selben Namen hat wie Parameter dann muss this. davor
+            lastname = myLastname;                                                                    // zum Vergleich, einheitlich besser
+            this.eyeColor = eyeColor;
+            this.age = age;
+            Console.WriteLine("Objekt von Human erstellt.");
+        }
+
+        // Membermethode
+        public void IntroduceMyself() 
+        {
+            if (age == 1)                                                                             // Jahr / Jahre
+            {
+                Console.WriteLine($"Hi, ich bin {firstname} {lastname}. Meine Augenfarbe ist {eyeColor} und ich bin {age} Jahr alt.");
+            }
+            else 
+            {
+            Console.WriteLine($"Hi, ich bin {firstname} {lastname}. Meine Augenfarbe ist {eyeColor} und ich bin {age} Jahre alt.");
+            }
+        }
+    }
+}
