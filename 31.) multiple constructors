@@ -1,0 +1,101 @@
+Konstruktorüberladung:
+
+FÜr manche Objekte gelten nicht die selben Parameter, in diesem Fall kann können mehrere Konstruktoren mit gleichem Namen erstellt werden.
+Diese Unterschieden sich in Anzahl, Reihenfolge, Datentyp und Namen der Parameter.
+
+using System;
+
+namespace MeinProjekt
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Human kurt = new Human("Kurt", "Cobain", "grün", 28);                               // nun müssen Argumente entsprechend der Kosntruktoren angegeben werden
+            // wird nicht mehr benötigt
+            // denis.firstname = "Kurt";
+            // denis.lastname = "Cobain";
+            Human max = new Human("Max", "Mustermann", "blau", 25);
+            Human tim = new Human("Tim", "Werner", "braun", 1);
+            Human unbekannterMensch = new Human();                                              // default Konstruktor ohne argumente aufrufen
+            Human martina = new Human("Martina", "Müller", "grün");                             // Objekte der verschiedenen Konstruktoren
+            Human frank = new Human("Frank", "Martinez", 13);
+
+            kurt.IntroduceMyself();
+            max.IntroduceMyself();
+            tim.IntroduceMyself();
+            unbekannterMensch.IntroduceMyself();
+            martina.IntroduceMyself();
+            frank.IntroduceMyself();
+
+            Console.ReadKey();
+        } 
+    } 
+
+    class Human 
+    {
+        public string firstname; 
+        public string lastname; 
+        public string eyeColor;
+        public int age;
+
+        public Human()                                                                          // default Konstruktor, Objekt von Human erstellen aber keine Werte verändern
+        {
+            Console.WriteLine("Default Konstruktor aufgerufen.");
+            age = 0;                                                                            // man kann Standartwerte vergeben wenn keine weiteren Infos vorliegen
+            eyeColor = "braun";
+            firstname = "Unbekannt";
+            lastname = "Unbekannt";
+        }
+
+        // Parameterisierter Konstruktor
+        public Human(string firstname, string myLastname, string eyeColor, int age)
+        {
+            this.firstname = firstname;  
+            lastname = myLastname; 
+            this.eyeColor = eyeColor;
+            this.age = age;
+            Console.WriteLine("Objekt von Human erstellt.");
+        }
+
+        public Human(string firstname, string lastname, string eyeColor)                         // wenn nur ein paar Daten / Parameter bekannt sind
+        {
+            this.firstname = firstname;
+            this.lastname = lastname;
+            this.eyeColor = eyeColor;
+        }
+
+        public Human(string firstname, string lastname)
+        {
+            this.firstname = firstname;
+            this.lastname = lastname;
+        }
+
+        public Human(string firstname, string lastname, int age)
+        {
+            this.firstname = firstname;
+            this.lastname = lastname;
+            this.age = age;
+        }
+
+        public void IntroduceMyself()
+        {                                                                                       // if und else if läuft von oben nach unten durch und prüft nacheinander die Bedinungen
+            if (age != 0 && lastname != null && eyeColor != null && firstname != null)          // Bedingung wenn nicht leer
+            {
+                Console.WriteLine($"Hi, ich bin {firstname} {lastname}. Meine Augenfarbe ist {eyeColor} und ich bin {age} Jahre alt.");
+            }
+            else if (lastname != null && eyeColor != null && firstname != null) // wenn wir alter nicht haben
+            {
+                Console.WriteLine($"Hi, ich bin {firstname} {lastname}. Meine Augenfarbe ist {eyeColor}.");
+            }
+            else if (lastname != null && age != 0 && firstname != null)
+            {
+                Console.WriteLine($"Ich bin {firstname} {lastname} und bin {age} Jahre alt.");
+            }
+            else if (lastname != null && firstname != null)
+            {
+                Console.WriteLine($"Hi, ich bin {firstname} {lastname}.");
+            }
+        }
+    }
+}
