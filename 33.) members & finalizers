@@ -1,0 +1,75 @@
+Jede Klasse hat diverse Mitglieder die unterschiedliche Funktionen innerhalb der Klasse Funktionieren.
+Im folgenden ein paar Beispiele:
+
+using System;
+
+class Program
+{
+    public static void Main(string[] args)
+    {
+        
+    }
+}
+
+class Members
+{
+    // 1.) member - private fields
+    // Mitglieder z.B.:
+    private string memberName;
+    private string jobTitle;
+    private int salary;
+    
+    // 2.) member - public fields
+    public int age;
+    
+    // 3.) member propertys (sind auch Mitglieder) - eröffnet jobTitle auf sicherem Weg
+    public string JobTitle
+    {
+        get 
+        {
+            return jobTitle;
+        }
+        set
+        {
+            jobTitle = value;                                                                                                       // auf übergebenen Wert setzen
+        }
+    }
+    
+    // 4.) public member method kann von anderen Klassen aus aufgerufen werden
+    public void Introducing(bool isFriend)
+    {
+        if (isFriend)                                                                                                               // private Info teilen wenn jmd beekannt ist
+        {
+            SharingPrivateInfo(); 
+        }
+        else
+        {
+            Console.WriteLine(
+                $"Hi, ich bin {memberName} und mein Jobtitel ist {jobTitle} und ich bin {age} Jahre alt.");
+        }
+    }
+    
+    // 5.) private member method, lässt sich nicht von außen aufrufen z.b. bei prägnanten Informationen sinnvoll
+    private void SharingPrivateInfo()
+    {
+        Console.WriteLine($"Mein Gehalt ist {salary}.");
+    }
+    
+    // 6.) member construktor - default (ohne Parameter)
+    public Members()
+    {
+        age = 30;
+        memberName = "Lucy";
+        salary = 60000;
+        jobTitle = "Entwickler";
+        Console.WriteLine("Objekt erzeugt.");
+    }
+    
+    // 7.) member finalizer oder Destruktor (wird aufgerufen wenn Objekt gelöscht wird)
+    ~Members()                                                                                                                        // "~" Zeichen mit Namen der Klasse
+    {
+        // Aufräumarbeit
+        Console.WriteLine("Zerstörung des Memberobjektes.");
+    }
+    // wird Garbage-Collector nicht aufgerufen wird auch der Destruktor nicht aufgerufen
+}
