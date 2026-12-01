@@ -1,0 +1,122 @@
+Properties kontrollieren den Zugriff auf Daten eines objektes einer Klasse. Die Prinzipien dahinter nennt sich Datenkapselung und Validierung.
+Stellen eine verbindung zwischen öffentlichen Variablen (unser und leicht zu nutzen) und klassischen Getter-/Setter-Methoden (sicher, aber umständlich) dar.
+
+
+using System;
+
+class Program
+{
+    public static void Main(string[] args)
+    {
+        // string test = "hallo";
+        // test.Length;                                                                                                         // String hat Methoden und Porperty .Length
+        Box box = new Box(5, 3, 4);                                                                                             // mit Konstruktor können beim Objekt instanziieren direkt Werte angegeben werden, Rest wird nicht mehr benötigt
+        box.Length = 5;                                                                                                         // Werte setzen, über die Property im allgemeinen
+        // box.SetLength(5); über die Set-Methode
+        // box.length = 5;
+        // box.height = 4;
+        // box.Height = 4;
+        // box.width = 3;
+        // box.Width = 3;
+        // Console.WriteLine($"Volume ist {box.Volume}.");                                                                      // Anzeigen geht nicht wenn get access fehlt
+        // box.Volume = 15;
+
+        box.DisplayInfo();
+
+        Console.ReadKey();
+    }
+}
+
+class Box
+{
+    // öffentliche Membervariablen damit in Methode genutzt werden kann, bedeutet kann jeder von überall ändern
+    // sauberer = Umweg über Properties
+    private int length;
+    public int height;
+    public int width;
+    public int volume;                                                                                                         // bei Standartkonstruktor intern mit 0 initialisiert
+    private string color = "weiß";                                                                                             // bei diesem Weg ohne color zu implementieren als property und wenn es nie verändert wird innerhalb der Klasse ist jede Box weiß (hard coden wie eine Box sein soll)
+
+    // Konstruktor zum Setzen der 3 Werte
+    public Box(int length, int height, int width)
+    {
+        this.length = length;
+        this.Height = height;                                                                                                  // wenn keine Membervariable "height" vorhanden, dann auf Property von Height setzen, für guten Stil nicht mischen
+        this.width = width;
+    }
+    
+    // auto implementet property
+    public int Height { get; set; }                                                                                            // "prop" + 2x Tab für Standartproperty;  Datentyp + Name + { get; set; } (nur default-Property selbst gesetzt weißt keinen wert zu)
+
+    public int Width                                                                                                           // nur lesbar wenn set fehlt, dann kann in main nicht mehr von außen gesetzt werden
+    {
+        get
+        {
+            return width;
+        }
+        // Stärke von Properties beim Versuch Wert zu setzen eine Überprüfung nutzen
+        set
+        {
+            // auf positiven Wert prüfen, wenn nicht wird Wert nicht gesetzt ansonsten schon
+            if (value < 0)
+            {
+                value = -value;                                                                                                // Vorzeichen ändern um den negativen Wert umzukehren
+                // hHnweis für Programmierer: throw new Exception("Breite sollte positiv sein!");
+            }
+            width = value;
+        }
+    }
+    // write only
+    public int Volume
+    {
+        get
+        {
+            // berechnetes Property, anstatt in der Ausgabemethode
+            return Height * Length * Width;
+        }
+        set
+        {
+            volume = value;                                                                                                   // gegebener Wert soll in Membervariable gespeichert werden
+        }
+    }
+    
+    public int Length                                                                                                         // müssen public sein für Zugriff von außen, werden groß geschrieben
+    {
+        // man kann auch sagen das es nur lesbar ist ohne Setzen
+        get
+        {
+            return length;                                                                                                    // gibt immer "length" zurück wenn die Property Length genutzt wird
+        }
+        set
+        {
+            length = value;                                                                                                   // dann wirds auf den übergebenen Wert gesetzt
+        }
+    }
+    
+    /*
+    // alternative/reduzierte Variante zu Property Length
+    public int Length
+    {
+        get => length;
+        set => length = value;
+    }
+
+    // Variable setzen
+    public void SetLength(int length)
+    {
+        this.length = length;
+    }
+
+    // gibt Lengthwert der Klasse zurück zum lesen
+    public int GetLength()
+    {
+        return this.length;
+    }
+    */
+    
+    // Membermethode
+    public void DisplayInfo()
+    {
+        Console.WriteLine($"Länge ist {length} und Höhe ist {Height} und Breit ist {width}. Somit ist das Volumen {volume = length * Height * width}.");
+    }
+}
