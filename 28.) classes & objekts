@@ -18,4 +18,4 @@ Zusätzlich können Klasse wie ein Datentyp verwendet werden.
 [Objekte]
 
 Ein Objekt hat Eigenschaften wie z.B. Anzahl der Räder und Türen und die Fähigkeiten fahren und bremsen, alle basieren auf der Klasse Auto.
-Vererbugn bedeutet ind em Fall das ein Audi aus der Klasse Auto erbt und ein A5 wiederrum aus der Klasse Audi.
+Vererbung bedeutet ind em Fall das ein Audi aus der Klasse Auto erbt und ein A5 wiederrum aus der Klasse Audi.
