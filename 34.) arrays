@@ -1,0 +1,30 @@
+[Arrays]
+
+- speichern eine Sammlung mit festgelegter Anzahl an Elementen
+- nur vom selben Typ, ansonsten sind Arrays aller Typen möglich
+- eine Sammlung von Variablen des selben Types in aufeinanderfolgenden Speicherorten
+
+Arraylänge = 6
+
+Wert:   13  15  5   7   8   1
+Index:  0   1   2   3   4   5
+
+z.B. Element bei Index 4 hat Wert 8
+
+- wichtig: erste Position hat Index 0 nicht 1
+
+Deklarieren:
+
+datenTyp[] arrayname;
+int[] noten;
+
+Initialisieren:
+
+dataType[] arrayname = new dataType[anzahleintraege];
+int[] noten = new int[5];
+
+Werte zuweisen:
+
+arrayname[index] = wert;
+noten[0] = 15;
+noten[1] = 12;
