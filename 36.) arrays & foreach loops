@@ -1,0 +1,39 @@
+Schleifen eignen sich bensonders gut um den Inhalt von Arrays auszugeben oder auch zu befüllen.
+Zu beachten ist das for-Schleifen generell im Integer Bereich arbeiten, während foreach-Schleifen vom Datentyp flexibler sind.
+
+using System;
+
+class Program
+{
+    public static void Main(string[] args)
+    {
+        int[] nums = new int[10];                                                                                                                 // Array mit 10 positionen
+
+        for (int i = 0; i < 10; i++)                                                                                                              // durch for-Schleife mit Zahlen befülen, in dem Fall 0-9
+        {
+            nums[i] = i;                                                                                                                          // nimmt den inkrementierte Zähler zum befüllen
+        }
+        
+        // hätte Array nur 8 Positionen dann indexoutofrange exception
+        // darum Bedingung in for-Schleife an Länge des Arrays knüpfen
+        for (int i = 0; i < nums.Length; i++)                                                                                                      // weitere for-Schleife zum ausgeben der Werte, hier immer nur Datentyp int
+        {
+            Console.WriteLine($"Element {i} - {nums[i]}");                                                                                         // Position i hat Wert nums
+        }
+
+        int counter = 0;
+        foreach (int wert in nums)                                                                                                                  // der einzelne Wert im Array
+        {
+            Console.WriteLine($"Element {counter++} - {wert}");                                                                                     // Sammlung von Werten wird durchgegangen 1. Durchlauf 1. Eintrag von nums ... counter für welches Element
+        }
+
+        string[] namen = new string[] { "Kurt", "Nina", "Anne", "Timo" };   
+        foreach (string name in namen)                                                                                                              //  Wert kann auch anderen Datentyp entsprechend des Arrays z.b. string haben
+        {
+            Console.WriteLine($"Ich grüße dich {name}.");
+        }
+    
+        
+        Console.ReadKey();
+    }
+}
