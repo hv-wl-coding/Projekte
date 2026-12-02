@@ -1,0 +1,33 @@
+Beim deklarieren und initialisieren von Arrays gibt es ein paar Punkte zu beachten die in den normalen Datentypen wie Integer nicht vorkommen.
+
+using System;
+
+class Program
+{
+    public static void Main(string[] args)
+    {
+        // Deklarieren & Initialisieren: Array Schulnoten bestehend aus Integern soll 5 Noten enthalten
+        int[] schulNoten = new int[5];                                                                                                             // 5 Speicher aktuell noch leer
+        // Arrayname[iIdex] = zugewiesener Wert       
+        schulNoten[0] = 3;                                                                                                                         // Index 0 hat nun die Schulnote 3
+        schulNoten[1] = 2;
+        schulNoten[2] = 4;
+        schulNoten[3] = 1;
+        schulNoten[4] = 1;
+        // schulNoten[5] = 2;                                                                                                                      // wird während Entwicklung nicht angezeigt, in Laufzeit dann outofrange exception da Array keinen 6. Speicherplatz hat
+    
+        Console.WriteLine($"Die Note bei Index 0 ist {schulNoten[0]}.");
+
+        string input = Console.ReadLine();
+        schulNoten[0] = int.Parse(input);                                                                                                          // index 0 durch eingabe überschreiben
+        Console.WriteLine($"Die Note bei Index 0 ist {schulNoten[0]}.");
+        
+        // weitere Anlegemöglichkeiten
+        int[] schulNotenVonMatheStudenten = { 1, 3, 2, 2, 5, 4, 4, 3 };                                                                            // direkte zuweisung
+
+        int[] schulNotenVonDeutschStudenten = new int[] { 1, 3, 4, 2, 2, 5, 6 };
+        Console.WriteLine($"Länge des Arrays: {schulNotenVonDeutschStudenten.Length}");
+        
+        Console.ReadKey();
+    }
+}
